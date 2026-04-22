@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --primary-blue: #1e3a8a;    /* Deep Blue - Headings, Main elements */
+  --secondary-blue: #60a5fa;  /* Soft Blue - Subtle accents, card bgs */
+  --accent-cyan: #22d3ee;     /* Cyan - Interactive only */
+  --accent-blue:#1e3a8a;    /* Gold - Data highlights */
+  --accent-glow: #93c5fd;     /* Light Blue - Data highlights */
+  --navy-deep: #0f172a;       /* Near Black - Main Headings */
+  --text-gray: #475569;       /* Soft Gray - Body text */
+  --bg-soft: #f8fafc;         /* Neutral - Base bg */
+  --bg-blue-tint: #f1f5f9;    /* Secondary - Section alternation */
+  
+  --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #22d3ee 100%);
+  --gradient-accent: linear-gradient(135deg, #22d3ee 0%, #93c5fd 100%);
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-soft);
+  color: var(--text-gray);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Lora", ui-serif, Georgia, serif;
+}
+
+/* Fluid Typography System */
+.text-hero {
+  font-size: clamp(2.5rem, 5vw, 3rem); /* 40px to 64px */
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.text-section-heading {
+  font-size: clamp(1.75rem, 4vw, 2.25rem); /* 28px to 36px */
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.text-subheading {
+  font-size: clamp(1.125rem, 2.5vw, 1.375rem); /* 18px to 22px */
+  line-height: 1.4;
+}
+
+.text-body {
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem); /* 14px to 18px */
+  line-height: 1.6;
+}
+
+.text-small {
+  font-size: clamp(0.75rem, 1vw, 0.875rem); /* 12px to 14px */
+  line-height: 1.5;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 30px rgba(30, 58, 138, 0.04);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 15px 40px rgba(30, 58, 138, 0.1), 0 0 20px rgba(96, 165, 250, 0.05);
+  border-color: rgba(255, 255, 255, 1);
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(200%) skewX(-12deg);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+.glass-nav {
+  background: rgba(248, 250, 252, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Primary Gradient Text Utility */
+.text-gradient-primary {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Primary Gradient Background Utility */
+.bg-gradient-primary {
+  background: var(--gradient-primary);
+}
+
+/* Primary Button */
+.btn-primary {
+  background: var(--navy-deep);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(34, 211, 238, 0.2);
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+/* Secondary Button (Outlined) */
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-blue);
+  border: 1px solid var(--primary-blue);
+  transition: all 0.4s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(30, 58, 138, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Accent Color Link */
+.link-accent {
+  color: var(--accent-cyan);
+  position: relative;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.link-accent::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent-cyan);
+  transition: width 0.3s ease;
+}
+
+.link-accent:hover::after {
+  width: 100%;
+}
+
+/* Data Highlight (CGPA, etc) */
+.text-data-highlight {
+  color: var(--accent-blue);
+  font-weight: 1200;
+  text-shadow: 0 0 15px rgba(30, 58, 138, 0.2);
+}
+
+.section-alt {
+  background-color: var(--bg-blue-tint);
+}
+
+.text-navy-900 { color: var(--navy-deep); }
+.text-navy-800 { color: #1e293b; }
+.text-gray-body { color: var(--text-gray); }
+
+.bg-blue-soft { background-color: #eff6ff; }
+.text-primary-blue { color: var(--primary-blue); }
+.text-secondary-blue { color: var(--secondary-blue); }
+.text-accent-cyan { color: var(--accent-cyan); }
+.text-accent-blue { color: var(--accent-blue); }
