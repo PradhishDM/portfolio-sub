@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { client } from '../sanityClient'
 import { motion } from 'framer-motion';
 import { Briefcase } from 'lucide-react';
+import { useIsMobile } from '../hooks/useIsMobile';
 
 // const experiences = [
 //   {
@@ -23,6 +24,7 @@ const Experience = () => {
 
 
   const [experiences, setExperiences] = useState([])
+  const isMobile = useIsMobile();
 
 
   useEffect(() => {
@@ -39,10 +41,11 @@ const Experience = () => {
     <section id="experience" className="py-24 relative">
       <div className="container mx-auto px-6 max-w-4xl">
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: isMobile ? 15 : 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: isMobile ? "0px" : "-100px" }}
+          transition={{ duration: isMobile ? 0.4 : 0.8 }}
+          className="transform-gpu"
         >
           <div className="flex flex-col items-center mb-20 text-center">
             <h2 className="text-section-heading font-serif font-bold text-navy-900 mb-4">Experience</h2>
@@ -53,18 +56,18 @@ const Experience = () => {
             {experiences.map((exp, index) => (
               <motion.div 
                 key={index}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: isMobile ? -10 : -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="mb-14 ml-10 relative"
+                viewport={{ once: true, margin: isMobile ? "0px" : "-100px" }}
+                transition={{ duration: isMobile ? 0.4 : 0.6, delay: index * (isMobile ? 0.05 : 0.2) }}
+                className="mb-14 ml-10 relative transform-gpu"
               >
                 {/* Timeline Dot */}
                 <div className="absolute -left-[3.2rem] mt-1.5 w-6 h-6 rounded-full bg-white border-4 border-white shadow-sm flex items-center justify-center overflow-hidden">
                   <div className="w-full h-full bg-accent-cyan"></div>
                 </div>
                 
-                <div className="glass-card p-8 md:p-10 rounded-[2rem] group hover:bg-white/80 transition-colors duration-500">
+                <div className="md:glass-card bg-white/80 p-6 md:p-10 rounded-[2rem] group hover:bg-white/80 transition-colors duration-500">
                   <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-3">
                     <h3 className="text-subheading font-serif font-bold text-navy-900 group-hover:text-primary-blue transition-colors">{exp.role}</h3>
                     <span className="inline-flex items-center px-4 py-1.5 bg-blue-50 text-accent-blue text-small font-bold tracking-wide rounded-full border border-blue-100 shadow-sm">

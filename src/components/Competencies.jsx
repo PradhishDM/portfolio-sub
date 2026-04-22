@@ -1,8 +1,9 @@
 
 import { useState, useEffect } from 'react'
-import {client} from '../sanityClient'
+import { client } from '../sanityClient'
 import { motion } from 'framer-motion';
 import { CheckCircle2, MonitorSmartphone, BrainCircuit, HeartHandshake } from 'lucide-react';
+import { useIsMobile } from '../hooks/useIsMobile';
 
 // const validationSkills = [
 //   { name: "21CFR part 11, EU Annex 11, GAMP 5", level: 95 },
@@ -38,9 +39,10 @@ import { CheckCircle2, MonitorSmartphone, BrainCircuit, HeartHandshake } from 'l
 
 const Competencies = () => {
 
-  const [skills, setSkills] = useState([])
+const [skills, setSkills] = useState([])
 const [tags, setTags] = useState([])
 const [loading, setLoading] = useState(true)
+const isMobile = useIsMobile();
 
 useEffect(() => {
   Promise.all([
@@ -65,12 +67,12 @@ const personalAssets = tags.filter(t => t.category === 'personal')
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.1 }
+      transition: { staggerChildren: isMobile ? 0.05 : 0.1 }
     }
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, x: -20 },
+    hidden: { opacity: 0, x: isMobile ? -10 : -20 },
     visible: { opacity: 1, x: 0 }
   };
 
@@ -78,10 +80,11 @@ const personalAssets = tags.filter(t => t.category === 'personal')
     <section id="skills" className="py-24 relative">
       <div className="container mx-auto px-6 max-w-6xl">
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: isMobile ? 15 : 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: isMobile ? "0px" : "-100px" }}
+          transition={{ duration: isMobile ? 0.4 : 0.8 }}
+          className="transform-gpu"
         >
           <div className="flex flex-col items-center mb-20 text-center">
             <h2 className="text-section-heading font-serif font-bold text-navy-900 mb-4">Core Competencies</h2>
@@ -90,8 +93,10 @@ const personalAssets = tags.filter(t => t.category === 'personal')
 
           <div className="grid md:grid-cols-2 gap-8">
             {/* Validation & Regulatory - With Progress Bars */}
-            <div className="glass-card rounded-[2.5rem] p-10 flex flex-col h-full relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+            <div className="md:glass-card bg-white/80 md:bg-transparent rounded-[2.5rem] p-6 md:p-10 flex flex-col h-full relative overflow-hidden transform-gpu">
+              {!isMobile && (
+                <div className="absolute top-0 right-0 w-64 h-64 bg-blue-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+              )}
               
               <div className="flex items-center gap-5 mb-10 relative z-10">
                 <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center border border-white/60 shadow-sm">
@@ -121,8 +126,8 @@ const personalAssets = tags.filter(t => t.category === 'personal')
                         initial={{ width: 0 }}
                         whileInView={{ width: `${skill.level}%` }}
                         viewport={{ once: true }}
-                        transition={{ duration: 1.5, delay: i * 0.1, ease: "easeOut" }}
-                        className="h-full bg-gradient-primary rounded-full"
+                        transition={{ duration: isMobile ? 0.8 : 1.5, delay: i * (isMobile ? 0.05 : 0.1), ease: "easeOut" }}
+                        className="h-full bg-gradient-primary rounded-full transform-gpu"
                       />
                     </div>
                   </motion.div>
@@ -132,7 +137,7 @@ const personalAssets = tags.filter(t => t.category === 'personal')
 
             <div className="flex flex-col gap-8 h-full">
               {/* Applications */}
-              <div className="glass-card rounded-[2.5rem] p-8 flex-1">
+              <div className="md:glass-card bg-white/80 p-6 md:p-8 rounded-[2.5rem] flex-1 transform-gpu">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center border border-white/60 shadow-sm">
                     <MonitorSmartphone className="text-secondary-blue" size={24} strokeWidth={1.5} />
@@ -149,7 +154,7 @@ const personalAssets = tags.filter(t => t.category === 'personal')
               </div>
 
               {/* General Skills */}
-              <div className="glass-card rounded-[2.5rem] p-8 flex-1">
+              <div className="md:glass-card bg-white/80 p-6 md:p-8 rounded-[2.5rem] flex-1 transform-gpu">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 rounded-full bg-indigo-50 flex items-center justify-center border border-white/60 shadow-sm">
                     <BrainCircuit className="text-primary-blue" size={24} strokeWidth={1.5} />
@@ -166,7 +171,7 @@ const personalAssets = tags.filter(t => t.category === 'personal')
               </div>
 
               {/* Personal Assets */}
-              <div className="glass-card rounded-[2.5rem] p-8 flex-1">
+              <div className="md:glass-card bg-white/80 p-6 md:p-8 rounded-[2.5rem] flex-1 transform-gpu">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 rounded-full bg-cyan-100 flex items-center justify-center border border-white/60 shadow-sm">
                     <HeartHandshake className="text-secondary-blue" size={24} strokeWidth={1.5} />

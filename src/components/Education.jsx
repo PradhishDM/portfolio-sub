@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
+import { useIsMobile } from '../hooks/useIsMobile';
 
 const educationData = [
   {
@@ -30,14 +31,16 @@ const educationData = [
 ];
 
 const Education = () => {
+  const isMobile = useIsMobile();
   return (
     <section id="education" className="py-24 relative">
       <div className="container mx-auto px-6 max-w-5xl">
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: isMobile ? 15 : 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: isMobile ? "0px" : "-100px" }}
+          transition={{ duration: isMobile ? 0.4 : 0.8 }}
+          className="transform-gpu"
         >
           <div className="flex flex-col items-center mb-20 text-center">
             <h2 className="text-section-heading font-serif font-bold text-navy-900 mb-4">Education</h2>
@@ -48,11 +51,11 @@ const Education = () => {
             {educationData.map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: isMobile ? 10 : 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="glass-card p-8 rounded-[2rem] hover:bg-white/90 transition-all duration-300 group flex gap-6"
+                transition={{ duration: isMobile ? 0.3 : 0.6, delay: index * (isMobile ? 0.05 : 0.1) }}
+                className="md:glass-card bg-white/80 p-6 md:p-8 rounded-[2rem] hover:bg-white/90 transition-all duration-300 group flex flex-col md:flex-row gap-4 md:gap-6 transform-gpu"
               >
                 <div className="flex-shrink-0">
                   <div className="w-14 h-14 rounded-full bg-white border border-blue-100 shadow-sm flex items-center justify-center group-hover:border-accent-cyan group-hover:bg-cyan-50 transition-colors duration-300">

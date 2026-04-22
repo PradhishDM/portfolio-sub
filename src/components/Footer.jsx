@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Mail, MapPin, Phone, Globe, ArrowRight } from 'lucide-react'
 import { client } from '../sanityClient'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 const Footer = () => {
   const [contact, setContact] = useState(null)
   const [loading, setLoading] = useState(true)
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     client
@@ -35,17 +37,21 @@ const Footer = () => {
     <footer id="contact" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-6 max-w-6xl relative z-10">
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: isMobile ? 15 : 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: isMobile ? "0px" : "-100px" }}
+          transition={{ duration: isMobile ? 0.4 : 0.8 }}
+          className="transform-gpu"
         >
 
-          <div className="glass-card rounded-[3rem] p-10 md:p-16 relative overflow-hidden">
-
-            {/* Background Glow */}
-            <div className="absolute top-0 right-0 w-80 h-80 bg-blue-50/20 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-slate-50/20 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/2"></div>
+          <div className="md:glass-card bg-white/80 p-6 md:p-16 relative overflow-hidden transform-gpu">
+            {/* Background Glow - Reduced on mobile */}
+            {!isMobile && (
+              <>
+                <div className="absolute top-0 right-0 w-80 h-80 bg-blue-50/20 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 transform-gpu"></div>
+                <div className="absolute bottom-0 left-0 w-80 h-80 bg-slate-50/20 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/2 transform-gpu"></div>
+              </>
+            )}
 
             <div className="grid md:grid-cols-2 gap-16 relative z-10">
 
@@ -111,7 +117,7 @@ const Footer = () => {
 
               {/* RIGHT SIDE — CTA */}
               <div className="flex flex-col justify-center">
-                <div className="bg-white/40 backdrop-blur-md rounded-[2rem] p-10 border border-white/60 shadow-xl relative overflow-hidden group hover:bg-white/60 transition-colors duration-500">
+                <div className="bg-white/40 md:backdrop-blur-md rounded-[2rem] p-8 md:p-10 border border-white/60 shadow-xl relative overflow-hidden group hover:bg-white/60 transition-colors duration-500 transform-gpu">
 
                   <h3 className="text-2xl md:text-3xl font-serif font-bold text-navy-900 mb-4">
                     {contact.ctaTitle}

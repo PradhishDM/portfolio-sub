@@ -3,10 +3,12 @@ import { motion } from 'framer-motion'
 import { ShieldCheck, Target, Quote } from 'lucide-react'
 import { client } from '../sanityClient'
 import { PortableText } from '@portabletext/react'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 const About = () => {
   const [about, setAbout] = useState(null)
   const [loading, setLoading] = useState(true)
+  const isMobile = useIsMobile()
 
   useEffect(() => {
     client.fetch(`*[_type == "about"][0]`)
@@ -29,10 +31,11 @@ const About = () => {
     <section id="about" className="py-24 relative section-alt">
       <div className="container mx-auto px-6 max-w-6xl">
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: isMobile ? 15 : 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: isMobile ? 0.4 : 0.8 }}
+          className="transform-gpu"
         >
 
           {/* Heading */}
@@ -46,7 +49,10 @@ const About = () => {
           <div className="grid md:grid-cols-5 gap-8 items-start">
 
             {/* Main Content */}
-            <div className="md:col-span-3 glass-card p-10 md:p-12 rounded-[2.5rem] relative overflow-hidden">
+            <div className="md:col-span-3 md:glass-card bg-white/80 md:bg-transparent p-6 md:p-12 rounded-[2.5rem] relative overflow-hidden transform-gpu">
+              {!isMobile && (
+                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-primary opacity-5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+              )}
               
               <div className="space-y-6 text-body text-gray-body font-light">
 
@@ -89,8 +95,8 @@ const About = () => {
             <div className="md:col-span-2 flex flex-col gap-8">
 
               {/* Highlight 1 */}
-              <div className="glass-card p-8 rounded-[2rem] flex items-center gap-6">
-                <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center">
+              <div className="md:glass-card bg-white/80 p-6 md:p-8 rounded-[2rem] flex items-center gap-6 transform-gpu">
+                <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
                   <ShieldCheck className="text-primary-blue" size={32} />
                 </div>
                 <div>
@@ -104,8 +110,8 @@ const About = () => {
               </div>
 
               {/* Highlight 2 */}
-              <div className="glass-card p-8 rounded-[2rem] flex items-center gap-6">
-                <div className="w-16 h-16 rounded-full bg-cyan-50 flex items-center justify-center">
+              <div className="md:glass-card bg-white/80 p-6 md:p-8 rounded-[2rem] flex items-center gap-6 transform-gpu">
+                <div className="w-16 h-16 rounded-full bg-cyan-50 flex items-center justify-center shrink-0">
                   <Target className="text-accent-cyan" size={32} />
                 </div>
                 <div>
@@ -119,8 +125,10 @@ const About = () => {
               </div>
 
               {/* Quote */}
-              <div className="glass-card p-8 rounded-[2rem] relative overflow-hidden">
-                <Quote className="absolute top-4 right-4 text-blue-200" size={60} />
+              <div className="md:glass-card bg-white/80 p-6 md:p-8 rounded-[2rem] relative overflow-hidden transform-gpu">
+                {!isMobile && (
+                  <Quote className="absolute top-4 right-4 text-blue-200" size={60} />
+                )}
                 
                 <p className="font-serif text-subheading text-navy-900 italic mb-4">
                   {about.quote}
